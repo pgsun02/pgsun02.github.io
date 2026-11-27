@@ -1,11 +1,13 @@
 # Xu Zhu · Academic Homepage
 
-英文个人学术主页，内容根据 2026 年 11 月提供的 CV 整理。纯 HTML / CSS，无需安装依赖或构建，可直接由 GitHub Pages 发布。
+英文个人学术主页，内容根据 2026 年 11 月提供的 CV 整理。纯 HTML / CSS / JavaScript，无需安装依赖或构建，可直接由 GitHub Pages 发布。
 
 ## 文件位置
 
 - `index.html`：个人介绍、论文状态、教育和项目等全部内容。
 - `assets/styles.css`：布局、配色和手机适配。
+- `assets/site-config.js`：Giscus 的公开仓库及讨论分类配置，不需要密钥。
+- `assets/community.js`：浏览量统计、Giscus 点赞及留言加载。
 - `assets/Curriculum_Vitae.pdf`：主页上可下载的原始 CV（含原 CV 中的联系方式）。
 - `assets/favicon.svg`：浏览器标签页图标。
 
@@ -47,10 +49,27 @@ git push origin main
 
 线上地址：https://pgsun02.github.io/
 
+## 启用浏览量、点赞和留言
+
+浏览量使用[不蒜子](https://busuanzi.ibruce.info/)，发布到 `pgsun02.github.io` 后自动加载。它统计网站访问次数（PV），不是独立访客数，也不能补回接入前的历史数据。本地预览不计数；服务被浏览器屏蔽或无法访问时显示 `—`。更换域名时，更新 `assets/site-config.js` 的 `productionHostname`，统计数据不保证随域名迁移。
+
+点赞（表情回应）和留言使用 [Giscus](https://giscus.app/zh-CN)，保存在本仓库的 GitHub Discussions。阅读无需登录，参与需要登录并授权 GitHub。启用步骤：
+
+当前仓库已启用 Discussions 并安装 Giscus；`Announcements` 分类编号已查询并填入配置。此次改动提交、推送后即可使用。以下步骤供更换仓库或重新配置时参考。
+
+1. 打开[仓库设置](https://github.com/pgsun02/pgsun02.github.io/settings)，在 General → Features 中勾选 **Discussions**；仓库需保持公开。
+2. [安装 Giscus GitHub App](https://github.com/apps/giscus)，选择 **Only select repositories**，仅授权 `pgsun02.github.io`。
+3. 在 [Giscus 配置页](https://giscus.app/zh-CN)输入 `pgsun02/pgsun02.github.io`，选择 **Announcements** 分类。复制生成代码中的 `data-category-id`，填入 `assets/site-config.js` 的 `categoryId`。如选择其他分类，同时更新 `category`；`repoId` 已根据公开 GitHub API 填入，也可与生成代码核对。
+4. 按上面的 Git 流程提交并推送；打开线上主页，确认浏览量和留言框正常，再用自己的 GitHub 账号进行一次点赞与留言验证。
+
+未填写分类 ID 时，页面显示联系方式，不会请求未配置的 Giscus。正式启用后，首次点赞或留言会自动创建讨论。页面使用固定讨论标识 `Xu Zhu — Homepage Guestbook`，确保 `/` 与 `/index.html` 共用同一留言区；启用后不要修改这个标识，以免切换到新讨论。
+
+在[仓库 Discussions](https://github.com/pgsun02/pgsun02.github.io/discussions) 中管理、编辑或删除留言。网页只保存公开配置，不要放入 GitHub Token、密码或其他密钥。统计和留言依赖外部服务，访客访问时浏览器会连接不蒜子及 Giscus。
+
 ## 内容维护提示
 
 - 所有论文的署名角色和状态来自提供的 CV；未添加未经提供的完整作者表、导师、论文链接或代码链接。
 - `RecompileAgent` 标题中的 `Binar` 按原 CV 保留，请核对正式标题后同步修改。
 - 论文录用或发表后，在 `index.html` 更新状态、年份和正式链接；同时更新 CV 及页脚日期。
 - 2027 年 6 月为预计毕业时间，当前学位表述为在读。
-- 默认照片是空白占位，不会请求不存在的图片。
+- 当前照片为 `assets/profile.jpg`，替换该文件即可更新。
