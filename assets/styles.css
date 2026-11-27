@@ -45,7 +45,6 @@ h2 { margin:0 0 20px; font-size:25px; line-height:1.35; font-weight:500; letter-
 .entry .entry-role { color:var(--blue); font-size:15px; margin-top:3px; }
 .details { padding-left:20px; margin:10px 0 0; }
 .details li { margin-bottom:4px; }
-.thesis { font-size:15px; }
 .honor { display:flex; justify-content:space-between; gap:20px; }
 .honor p { margin:0; }
 .muted { color:var(--muted); font-size:15px; }
