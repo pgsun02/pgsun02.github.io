@@ -66,6 +66,8 @@ git push origin main
 
 在[仓库 Discussions](https://github.com/pgsun02/pgsun02.github.io/discussions) 中管理、编辑或删除留言。网页只保存公开配置，不要放入 GitHub Token、密码或其他密钥。统计和留言依赖外部服务，访客访问时浏览器会连接不蒜子及 Giscus。
 
+首次使用时 Giscus 的 `Discussion not found` 表示尚未有人留言或点赞，属于正常空状态，页面不会将其显示为加载失败。超过 20 秒时仅提示加载较慢，后续成功加载会自动清除提示；网络连接失败和真实服务错误会分别显示提示。可运行 `node --test tests/community.test.cjs` 检查这些情况。
+
 ## 内容维护提示
 
 - 所有论文的署名角色和状态来自提供的 CV；未添加未经提供的完整作者表、导师、论文链接或代码链接。

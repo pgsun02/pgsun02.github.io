@@ -46,33 +46,51 @@
 
   let failed = false;
   let timeout;
-  const showError = () => {
+  const markReady = () => {
+    clearTimeout(timeout);
+    if (!failed) status.hidden = true;
+  };
+  const showError = (message) => {
     failed = true;
     status.hidden = false;
-    status.textContent = "The guestbook could not be loaded. Please try again later or visit GitHub below.";
+    status.textContent = message;
   };
   window.addEventListener("message", (event) => {
     const frame = container.querySelector("iframe.giscus-frame");
     if (event.origin !== "https://giscus.app" || event.source !== frame?.contentWindow) return;
-    if (!event.data?.giscus?.error) return;
-    clearTimeout(timeout);
-    showError();
+    const data = event.data?.giscus;
+    if (!data || typeof data !== "object") return;
+    if (typeof data.error === "string") {
+      // Giscus creates a discussion on the first comment/reaction. Until then,
+      // "Discussion not found" is an empty guestbook, not a loading failure.
+      if (data.error.includes("Discussion not found")) {
+        failed = false;
+        markReady();
+        return;
+      }
+      clearTimeout(timeout);
+      console.warn("[guestbook]", data.error);
+      showError("The guestbook reported an error. Please refresh the page or visit GitHub below.");
+      return;
+    }
+    if (typeof data.resizeHeight === "number" && data.resizeHeight > 0) markReady();
   });
   const observer = new MutationObserver(() => {
     const frame = container.querySelector("iframe.giscus-frame");
     if (!frame) return;
-    frame.addEventListener("load", () => {
-      clearTimeout(timeout);
-      if (!failed) status.hidden = true;
-    }, { once: true });
+    frame.addEventListener("load", markReady, { once: true });
     observer.disconnect();
   });
   observer.observe(container, { childList: true });
   script.addEventListener("error", () => {
     clearTimeout(timeout);
     observer.disconnect();
-    showError();
+    showError("The guestbook could not connect to Giscus. Please check your connection or visit GitHub below.");
   });
-  timeout = setTimeout(showError, 20000);
+  timeout = setTimeout(() => {
+    // A slow network can still recover: do not latch this as a fatal error.
+    status.hidden = false;
+    status.textContent = "The guestbook is taking longer than usual to load. You can wait or visit GitHub below.";
+  }, 20000);
   container.appendChild(script);
 })();
