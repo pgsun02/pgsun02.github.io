@@ -70,7 +70,7 @@ git push origin main
 
 ## 内容维护提示
 
-- 2026 年 12 月 2 日：AgentTree（AAAI 2027）状态更新为 Accepted，并同步 LaTeX 简历和下载版 PDF。
+- 2026 年 12 月 2 日：AgentTree（AAAI 2027）状态更新为 Accepted，前两位作者顺序为 Jin Wen*、Xu Zhu*（共同第一作者），并同步 LaTeX 简历和下载版 PDF。
 
 - 所有论文的署名角色和状态来自提供的 CV；未添加未经提供的完整作者表、导师、论文链接或代码链接。
 - `RecompileAgent` 标题中的 `Binar` 按原 CV 保留，请核对正式标题后同步修改。
