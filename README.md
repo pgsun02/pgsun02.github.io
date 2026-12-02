@@ -8,7 +8,7 @@
 - `assets/styles.css`：布局、配色和手机适配。
 - `assets/site-config.js`：Giscus 的公开仓库及讨论分类配置，不需要密钥。
 - `assets/community.js`：浏览量统计、Giscus 点赞及留言加载。
-- `assets/Curriculum_Vitae.pdf`：主页上可下载的原始 CV（含原 CV 中的联系方式）。
+- `assets/Curriculum_Vitae.pdf`：由同级 `resume/main.tex` 编译、同步的可下载 CV。
 - `assets/favicon.svg`：浏览器标签页图标。
 
 ## 本地预览
@@ -70,8 +70,24 @@ git push origin main
 
 ## 内容维护提示
 
+- 2026 年 12 月 2 日：AgentTree（AAAI 2027）状态更新为 Accepted，并同步 LaTeX 简历和下载版 PDF。
+
 - 所有论文的署名角色和状态来自提供的 CV；未添加未经提供的完整作者表、导师、论文链接或代码链接。
 - `RecompileAgent` 标题中的 `Binar` 按原 CV 保留，请核对正式标题后同步修改。
 - 论文录用或发表后，在 `index.html` 更新状态、年份和正式链接；同时更新 CV 及页脚日期。
 - 2027 年 6 月为预计毕业时间，当前学位表述为在读。
 - 当前照片为 `assets/profile.jpg`，替换该文件即可更新。
+
+## 与简历仓库同步
+
+简历源码在同级 `../resume` 仓库，两个仓库分别提交、推送。更新论文状态时，同时修改 `../resume/main.tex` 与本仓库 `index.html`，再编译简历并替换 `assets/Curriculum_Vitae.pdf`。已安装 Tectonic 时，在 `homepage` 目录执行：
+
+```powershell
+$cvBuildDirectory = Join-Path $env:TEMP 'xu-zhu-cv'
+New-Item -ItemType Directory -Force -Path $cvBuildDirectory | Out-Null
+tectonic --untrusted --outdir $cvBuildDirectory ../resume/main.tex
+if ($LASTEXITCODE -ne 0) { throw 'Resume compilation failed' }
+Copy-Item -LiteralPath (Join-Path $cvBuildDirectory 'main.pdf') -Destination assets/Curriculum_Vitae.pdf
+```
+
+检查 PDF 排版后，更新首页 CV 链接的 `?v=日期` 参数及页脚日期，避免访客打开缓存中的旧简历。也可以从 LaTeX 平台下载最新编译 PDF，再替换同名文件。
